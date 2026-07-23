@@ -1,0 +1,7 @@
+{
+  "name": "Dharohar AI",
+  "description": "An AI-powered cultural heritage restoration tool that reconstructs ancient ruins and old photos into detailed 3D-style visualizations using Generative AI.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
