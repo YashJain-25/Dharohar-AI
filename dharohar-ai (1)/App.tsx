@@ -5,6 +5,7 @@ import RestorationLab from './components/RestorationLab';
 import AncientBot from './components/AncientBot';
 import { Landmark, Shield, Zap, Globe } from 'lucide-react';
 import { api } from './services/backend';
+#importing necessary libraries
 
 const indianHeritageSites = [
   {
