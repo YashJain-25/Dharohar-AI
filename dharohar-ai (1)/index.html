@@ -1,52 +1,255 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dharohar AI - Restore the Past</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0f1115;
-            color: #f8fafc;
-        }
-        h1, h2, h3, h4, .serif {
-            font-family: 'Playfair Display', serif;
-        }
-        .gold-glow {
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
-        }
-        .glass {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-    </style>
-<script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
-    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
-    "vite": "https://esm.sh/vite@^7.3.1"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta
+    name="description"
+    content="Dharohar AI uses artificial intelligence to restore, preserve, and bring India's historical memories back to life."
+  />
+
+  <meta name="theme-color" content="#0f1115" />
+
+  <title>Dharohar AI — Restore the Past</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#0f1115",
+            charcoal: "#151820",
+            ivory: "#f8f3e7",
+            gold: {
+              300: "#e7c969",
+              400: "#d4af37",
+              500: "#b8941f",
+            },
+          },
+
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            serif: ["Playfair Display", "serif"],
+          },
+
+          boxShadow: {
+            gold: "0 0 40px rgba(212, 175, 55, 0.15)",
+            "gold-lg": "0 0 80px rgba(212, 175, 55, 0.12)",
+          },
+
+          animation: {
+            float: "float 6s ease-in-out infinite",
+            "fade-up": "fadeUp 0.8s ease-out forwards",
+          },
+
+          keyframes: {
+            float: {
+              "0%, 100%": {
+                transform: "translateY(0)",
+              },
+              "50%": {
+                transform: "translateY(-10px)",
+              },
+            },
+
+            fadeUp: {
+              "0%": {
+                opacity: "0",
+                transform: "translateY(20px)",
+              },
+              "100%": {
+                opacity: "1",
+                transform: "translateY(0)",
+              },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- React / Vite imports -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@^19.2.4",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+        "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="/index.css" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(
+          circle at 50% -10%,
+          rgba(212, 175, 55, 0.08),
+          transparent 35%
+        ),
+        #0f1115;
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .serif {
+      font-family: "Playfair Display", serif;
+    }
+
+    ::selection {
+      background: rgba(212, 175, 55, 0.3);
+      color: #fff;
+    }
+
+    /* Premium glass effect */
+    .glass {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .glass:hover {
+      border-color: rgba(212, 175, 55, 0.25);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Gold glow */
+    .gold-glow {
+      box-shadow:
+        0 0 20px rgba(212, 175, 55, 0.12),
+        inset 0 0 20px rgba(212, 175, 55, 0.025);
+    }
+
+    /* Gold text */
+    .gold-text {
+      background: linear-gradient(
+        135deg,
+        #f5df8b 0%,
+        #d4af37 45%,
+        #a98218 100%
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Decorative line */
+    .heritage-line {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(212, 175, 55, 0.65),
+        transparent
+      );
+    }
+
+    /* Subtle texture */
+    .texture {
+      position: relative;
+    }
+
+    .texture::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.025;
+
+      background-image:
+        radial-gradient(
+          rgba(255, 255, 255, 0.8) 0.6px,
+          transparent 0.6px
+        );
+
+      background-size: 5px 5px;
+    }
+
+    /* Focus accessibility */
+    :focus-visible {
+      outline: 2px solid #d4af37;
+      outline-offset: 4px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
-<body>
-    <div id="root"></div>
-<script type="module" src="/index.tsx"></script>
+
+<body class="texture">
+  <!-- Skip navigation -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-black"
+  >
+    Skip to content
+  </a>
+
+  <div id="root"></div>
+
+  <noscript>
+    <div
+      style="
+        padding: 2rem;
+        text-align: center;
+        font-family: Inter, sans-serif;
+        background: #0f1115;
+        color: white;
+      "
+    >
+      Dharohar AI requires JavaScript to experience the restoration platform.
+    </div>
+  </noscript>
+
+  <script type="module" src="/index.tsx"></script>
 </body>
 </html>
